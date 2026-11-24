@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"os"
 
@@ -15,7 +14,7 @@ func fail() {
 
 func main() {
 	if len(os.Args) < 2 {
-		return // pas d'argument : on n'affiche rien
+		return // aucun argument : rien à afficher
 	}
 
 	nums, err := pushswap.Parse(os.Args[1:])
@@ -26,34 +25,15 @@ func main() {
 		return
 	}
 
-	st := pushswap.New(nums)
-
-	// On lit TOUTES les instructions avant de les exécuter
-	var instrs []string
-	scanner := bufio.NewScanner(os.Stdin)
-	for scanner.Scan() {
-		line := scanner.Text()
-		if line == "" { // on ignore les lignes vides
-			continue
-		}
-		instrs = append(instrs, line)
-	}
-
-	for scanner.Scan() {
-		line := scanner.Text()
-		if line == "" { // on ignore les lignes vides
-			continue
-		}
-		instrs = append(instrs, line)
-	}
-	if err := scanner.Err(); err != nil {
+	// On lit toutes les instructions avant de les exécuter (exigence du sujet).
+	instrs, err := pushswap.ReadInstructions(os.Stdin)
+	if err != nil {
 		fail()
 	}
 
-	for _, in := range instrs {
-		if err := st.Exec(in); err != nil {
-			fail()
-		}
+	st := pushswap.New(nums)
+	if err := st.Run(instrs); err != nil {
+		fail()
 	}
 
 	if st.IsSorted() {
