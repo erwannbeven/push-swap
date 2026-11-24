@@ -39,6 +39,17 @@ func main() {
 		instrs = append(instrs, line)
 	}
 
+	for scanner.Scan() {
+		line := scanner.Text()
+		if line == "" { // on ignore les lignes vides
+			continue
+		}
+		instrs = append(instrs, line)
+	}
+	if err := scanner.Err(); err != nil {
+		fail()
+	}
+
 	for _, in := range instrs {
 		if err := st.Exec(in); err != nil {
 			fail()
