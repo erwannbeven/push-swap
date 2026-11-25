@@ -14,7 +14,7 @@ func fail() {
 
 func main() {
 	if len(os.Args) < 2 {
-		return // aucun argument : rien à afficher
+		return
 	}
 
 	nums, err := pushswap.Parse(os.Args[1:])
@@ -25,7 +25,7 @@ func main() {
 		return
 	}
 
-	// On lit toutes les instructions avant de les exécuter (exigence du sujet).
+	// On lit toutes les instructions avant de les exécuter.
 	instrs, err := pushswap.ReadInstructions(os.Stdin)
 	if err != nil {
 		fail()

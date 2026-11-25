@@ -9,7 +9,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		return // aucun argument : rien à afficher
+		return
 	}
 
 	nums, err := pushswap.Parse(os.Args[1:])
